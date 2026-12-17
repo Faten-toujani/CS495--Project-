@@ -1,0 +1,33 @@
+%===============================================================================
+%                               INTRODUCTION
+%===============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Family and archive photographs degrade: paper tears, prints burn or get wet, emulsion cracks and flakes, and colours
+fade or were never there. Restoring such a photo by hand takes an expert hours, and inpainting tools still need the
+user to mark every damaged pixel. This project, in computer vision, builds a model that does the whole job from the
+photo alone (Figure~\ref{fig:teaser}). Given a damaged photo $x$, possibly faded, sepia or black-and-white, it must
+\textbf{find the damage} (a map $\hat m \in [0,1]^{H\times W}$ of the damaged pixels), \textbf{restore} the photo
+$\hat y$ (rebuild the damaged pixels and bring the colour back) and \textbf{propose several versions} when the
+missing content or the colours are ambiguous. We learn a generator $G(x, z) = (\hat y, \hat m)$, where the noise
+$z \sim \mathcal{N}(0, I_{16})$ selects a version.
+
+The task combines segmentation, inpainting and colourisation, it is ill-posed (a burnt corner has many correct
+answers), and no damaged photo comes with its undamaged original. Our solution simulates the damage on clean photos to
+obtain exact supervision, and compares three models trained from scratch on identical data: a U-Net with an L1 loss
+(baseline), a conditional GAN, and our conditional GAN with a diversity loss, which realises the objective of our
+proposal (``several different, realistic versions of the same photo''). Training went through four rounds, each
+designed from the failures of the previous one; the final models run in a web interface on a laptop CPU.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{teaser.png}
+  \caption{Our model on four test photos: damaged input, damage found by the model itself (pink), restoration.}
+  \label{fig:teaser}
+\end{figure}
+
+Section~\ref{sec:background} defines the key concepts, related work, the dataset and the metrics.
+Section~\ref{sec:method} describes the pipeline, the models, their training in four rounds and the experimental
+setup. Section~\ref{sec:results} reports the quantitative and qualitative results and discusses them, and
+Section~\ref{sec:conclusion} concludes.

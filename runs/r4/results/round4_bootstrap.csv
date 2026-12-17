@@ -1,0 +1,43 @@
+test set,photos,comparison,metric,difference,95% low,95% high,significant
+original,all,Ours r4 - r3,psnr_damage,0.0723,0.0143,0.1259,True
+original,all,Ours r4 - r3,lpips_damage,-0.0027,-0.0045,-0.001,True
+original,all,Ours r4 - r3,lpips,0.0059,0.0046,0.0072,True
+original,all,Ours r4 - r3,iou,0.0024,0.0011,0.0037,True
+original,all,Ours r4 - r3,ab_error,2.6736,2.4744,2.8815,True
+original,all,Ours r4 - r3,cf_pred,9.2151,8.8619,9.5865,True
+original,all,Ours r4 - r3,diversity_whole,0.0189,0.0172,0.0206,True
+original,bw + sepia,Ours r4 - r3,psnr_damage,-0.0005,-0.1056,0.1058,False
+original,bw + sepia,Ours r4 - r3,lpips_damage,-0.0008,-0.0042,0.0028,False
+original,bw + sepia,Ours r4 - r3,lpips,0.0168,0.0142,0.0195,True
+original,bw + sepia,Ours r4 - r3,iou,0.0023,0.0004,0.0045,True
+original,bw + sepia,Ours r4 - r3,ab_error,5.5886,5.1721,5.9906,True
+original,bw + sepia,Ours r4 - r3,cf_pred,15.3493,14.7045,16.0007,True
+original,bw + sepia,Ours r4 - r3,diversity_whole,0.0437,0.0404,0.0471,True
+original,all,cGAN r4 - r3,psnr_damage,-0.2964,-0.3346,-0.2609,True
+original,all,cGAN r4 - r3,lpips_damage,0.004,0.0028,0.0051,True
+original,all,cGAN r4 - r3,lpips,0.0025,0.0016,0.0034,True
+original,all,cGAN r4 - r3,iou,0.0027,0.0014,0.0042,True
+original,all,cGAN r4 - r3,ab_error,1.523,1.409,1.6421,True
+original,all,cGAN r4 - r3,cf_pred,8.1946,7.9397,8.4502,True
+original,all,cGAN r4 - r3,diversity_whole,0.0004,0.0004,0.0004,True
+original,bw + sepia,cGAN r4 - r3,psnr_damage,-0.5589,-0.6299,-0.4868,True
+original,bw + sepia,cGAN r4 - r3,lpips_damage,0.0096,0.0073,0.0119,True
+original,bw + sepia,cGAN r4 - r3,lpips,0.0064,0.0045,0.0082,True
+original,bw + sepia,cGAN r4 - r3,iou,0.0036,0.0012,0.0062,True
+original,bw + sepia,cGAN r4 - r3,ab_error,2.9386,2.7007,3.175,True
+original,bw + sepia,cGAN r4 - r3,cf_pred,14.0661,13.7509,14.3891,True
+original,bw + sepia,cGAN r4 - r3,diversity_whole,0.0006,0.0005,0.0006,True
+realistic,all,Ours r4 - r3,psnr_damage,0.0113,-0.034,0.0562,False
+realistic,all,Ours r4 - r3,lpips_damage,0.0018,0.0003,0.0034,True
+realistic,all,Ours r4 - r3,lpips,0.0073,0.0059,0.0087,True
+realistic,all,Ours r4 - r3,iou,0.014,0.0126,0.0155,True
+realistic,all,Ours r4 - r3,ab_error,2.6597,2.4508,2.8664,True
+realistic,all,Ours r4 - r3,cf_pred,9.4377,9.0583,9.8305,True
+realistic,all,Ours r4 - r3,diversity_whole,0.0295,0.0277,0.0312,True
+realistic,all,cGAN r4 - r3,psnr_damage,-0.0414,-0.0737,-0.011,True
+realistic,all,cGAN r4 - r3,lpips_damage,-0.0021,-0.0031,-0.001,True
+realistic,all,cGAN r4 - r3,lpips,0.0005,-0.0004,0.0013,False
+realistic,all,cGAN r4 - r3,iou,0.0161,0.0144,0.0177,True
+realistic,all,cGAN r4 - r3,ab_error,1.4105,1.2993,1.5197,True
+realistic,all,cGAN r4 - r3,cf_pred,7.5381,7.2953,7.7876,True
+realistic,all,cGAN r4 - r3,diversity_whole,0.0003,0.0003,0.0003,True

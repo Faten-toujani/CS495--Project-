@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bring it back: restore a damaged photo</title>
+  <link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="intro">
+      <h1>Bring it back</h1>
+      <p class="lede">Drop a damaged photo. The model finds the damage, rebuilds what is missing and suggests
+        several versions of it.</p>
+    </div>
+    <form class="settings" id="settings" aria-label="Settings">
+      <label class="field">
+        <span class="field-name">Model</span>
+        <select id="model"></select>
+      </label>
+      <p class="about" id="model-about"></p>
+      <label class="field" id="versions-field">
+        <span class="field-name">Versions</span>
+        <input type="range" id="versions" min="1" max="4" value="1">
+        <output id="versions-out" for="versions">1</output>
+      </label>
+    </form>
+  </header>
+
+  <section class="examples" id="examples-block" aria-label="Example photos" hidden>
+    <div class="example-group">
+      <h3 id="good-title">Examples where it works well</h3>
+      <div class="example-list" id="examples-good"></div>
+    </div>
+    <div class="example-group hard" id="hard-group" hidden>
+      <h3>Harder cases</h3>
+      <div class="example-list" id="examples-hard"></div>
+    </div>
+    <div class="example-group real" id="real-group" hidden>
+      <h3>Real damaged photos</h3>
+      <div class="example-list" id="examples-real"></div>
+    </div>
+  </section>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <main class="workbench">
+    <section class="panel" aria-labelledby="damaged-title">
+      <h2 id="damaged-title"><span class="step">1</span>Damaged photo</h2>
+      <div class="mount drop" id="drop" tabindex="0" aria-label="Drop a photo here, or press Enter to choose a file">
+        <div class="empty" id="drop-empty">
+          <p class="empty-title">Drop a photo here</p>
+          <p>or <button type="button" class="link" id="choose">choose a file</button>.
+            You can also paste an image. JPG or PNG, any size.</p>
+        </div>
+        <div class="frame" id="input-frame" hidden>
+          <img id="input" alt="The damaged photo">
+          <canvas id="marks" class="marks" aria-label="Damage you marked"></canvas>
+        </div>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <div class="tools" id="tools" hidden>
+        <button type="button" class="button secondary" id="mark-toggle" aria-pressed="false">Mark damage</button>
+        <label class="brush" id="brush-field" hidden>Brush size
+          <input type="range" id="brush" min="4" max="60" value="16">
+        </label>
+        <button type="button" class="button" id="restore-marked" hidden disabled>Restore marked areas</button>
+        <button type="button" class="link" id="clear-marks" hidden>Clear marks</button>
+        <button type="button" class="link" id="another">Choose another photo</button>
+      </div>
+      <p class="hint" id="mark-hint" hidden>Paint over damage the model missed, such as cracks, black flakes or white
+        patches, then restore. The marked areas are rebuilt from what surrounds them.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="found-title">
+      <h2 id="found-title"><span class="step">2</span>Damage the model found</h2>
+      <div class="mount">
+        <p class="empty" id="found-empty">The damage the model finds is shown here in pink.</p>
+        <div class="frame found" id="found-frame" hidden>
+          <img id="found-photo" class="dimmed" alt="">
+          <img id="overlay" alt="The damaged photo with the damage found by the model in pink">
+        </div>
+      </div>
+      <p class="stat" id="damage-row" hidden><span class="swatch" aria-hidden="true"></span><span id="damage-stat"></span></p>
+    </section>
+
+    <section class="panel" aria-labelledby="result-title">
+      <h2 id="result-title"><span class="step">3</span><span id="result-name">Restored</span></h2>
+      <div class="mount compare" id="compare">
+        <p class="empty" id="result-empty">The restored photo appears here.</p>
+        <div class="frame" id="compare-frame" hidden>
+          <img id="before" alt="Before restoration">
+          <div class="after" id="after-clip"><img id="after" alt="After restoration"></div>
+          <div class="handle" aria-hidden="true"></div>
+          <span class="tag tag-before" id="tag-before" aria-hidden="true">Before</span>
+          <span class="tag tag-after" id="tag-after" aria-hidden="true">After</span>
+          <input type="range" id="wipe" min="0" max="100" value="0" step="0.5"
+                 aria-label="Slide to compare the photo before and after restoration">
+        </div>
+      </div>
+      <p class="hint" id="wipe-hint" hidden>Drag across the photo to compare it with the damaged one.</p>
+    </section>
+
+    <section class="panel side" aria-labelledby="versions-title" id="versions-panel" hidden>
+      <h2 id="versions-title">Versions</h2>
+      <p class="hint" id="versions-note"></p>
+      <div class="versions" id="version-list" role="radiogroup" aria-label="Restored versions"></div>
+      <div class="actions" id="actions">
+        <button type="button" class="button" id="more-versions" hidden>Show other versions</button>
+        <button type="button" class="button" id="again">Try new versions</button>
+        <a class="button secondary" id="download" download="restored.jpg">Download this version</a>
+      </div>
+      <p class="timing" id="timing"></p>
+    </section>
+  </main>
+
+  <footer class="credits">
+    <p>CS495 Deep Learning, MedTech, Fall 2026.</p>
+    <p>Faten Toujani, Abdallah Djarraya, Mohamed Aziz Chamekh and Mouhab Douzi.</p>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+comparison,metric,difference,95% low,95% high,significant
+cGAN r2 − Baseline r2,psnr_damage,-0.389,-0.435,-0.342,True
+cGAN r2 − Baseline r2,psnr_outside,0.768,0.697,0.841,True
+cGAN r2 − Baseline r2,lpips_damage,-0.061,-0.063,-0.059,True
+Ours r2 − cGAN r2,psnr_damage,-1.905,-2.008,-1.805,True
+Ours r2 − cGAN r2,psnr_outside,-0.302,-0.358,-0.244,True
+Ours r2 − cGAN r2,lpips_damage,0.05,0.047,0.053,True
+Ours r2 − cGAN r2,diversity,0.194,0.189,0.199,True
+Baseline r2 − Baseline,psnr_damage,0.512,0.476,0.548,True
+Baseline r2 − Baseline,psnr_outside,0.77,0.722,0.816,True
+Baseline r2 − Baseline,lpips_damage,-0.017,-0.018,-0.016,True
+cGAN r2 − cGAN,psnr_damage,0.354,0.311,0.398,True
+cGAN r2 − cGAN,psnr_outside,2.586,2.495,2.681,True
+cGAN r2 − cGAN,lpips_damage,-0.059,-0.062,-0.057,True
+cGAN r2 − cGAN,diversity,-0.002,-0.002,-0.002,True
+Ours r2 − Ours,psnr_damage,-0.166,-0.262,-0.069,True
+Ours r2 − Ours,psnr_outside,3.313,3.19,3.445,True
+Ours r2 − Ours,lpips_damage,-0.044,-0.048,-0.041,True
+Ours r2 − Ours,diversity,0.037,0.032,0.042,True

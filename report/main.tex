@@ -1,0 +1,121 @@
+%===============================================================================
+%                     Deep Learning Final Project Report Template
+%===============================================================================
+
+\documentclass[12pt]{article}
+
+\input{preamble}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}   % to fill in by the team before printing
+% figures share pages with text instead of getting half-empty pages of their own
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}\setcounter{totalnumber}{5}
+
+ \begin{document}
+
+%===============================================================================
+%                                FRONT PAGE
+%===============================================================================
+\begin{titlepage}
+    \centering
+
+    % MedTech logo
+    \includegraphics[width=8cm]{images/medtech.png}\\[0.3 cm]
+    {\Large South Mediterranean University}\\[1.5cm]
+
+    % Report type and course
+    {\Large \textbf{Final Project Report}}\\[0.3cm]
+    {\large \CourseCode{} — \CourseName{}}\\[1.5cm]
+
+    \rule{\linewidth}{0.7pt}\\[0.7cm]
+    {\LARGE \textbf{Bring it back: finding and repairing the damage in old photos with a diverse conditional GAN}}\\[0.7cm]
+    \rule{\linewidth}{0.7pt}\\[1.8cm]
+
+    {\large By}\\[0.7cm]
+    {\large
+        Faten Toujani\\
+        Abdallah Djarraya\\
+        Mohamed Aziz Chamekh\\
+        Mouhab Douzi\\[1.8cm]
+    }
+
+    % Date
+    {\large \textit{Defended on December 2026, Evaluated By:}}\\[0.1cm]
+
+    % Committee-style table
+    \vfill
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll}
+        \hline
+        Hichem Kallel          & Professor and Dean          & \textit{Lecturer} \\
+        Mohamed Iheb Hergli    & Teaching Assistant & \textit{Lab Instructor} \\
+        \hline
+    \end{tabular*}
+
+\end{titlepage}
+
+%===============================================================================
+%                     Declaration & Contribution Statement
+%===============================================================================
+\clearpage
+\thispagestyle{plain}
+\begin{center}
+    {\Large \textbf{Declaration \& Contribution Statement}}\\[1.2cm]
+\end{center}
+
+\noindent The undersigned students hereby declare that the present report, submitted as part
+of the \CourseCode{} - \CourseName{} Final Project, represents their original
+work. Any external sources, tools, codebases, datasets, or prior research used
+have been duly acknowledged and referenced. \\
+
+\noindent  Each student also confirms that they have contributed actively and meaningfully
+to the completion of this project. The contribution distribution and description
+of individual tasks are detailed below.\\[1.2cm]
+
+% --- Contribution table ---
+\noindent\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} p{4.8cm} p{2.2cm} p{7.5cm}}
+\toprule
+\textbf{Student} & \textbf{Percentage} & \textbf{Tasks \& Contributions}\\
+\midrule
+
+Faten Toujani & \todo{\%} & \todo{tasks}\\[0.7cm]
+
+Abdallah Djarraya & \todo{\%} & \todo{tasks}\\[0.7cm]
+
+Mohamed Aziz Chamekh & \todo{\%} & \todo{tasks}\\[0.7cm]
+
+Mouhab Douzi & \todo{\%} & \todo{tasks}\\[0.7cm]
+
+\bottomrule
+\end{tabular*}
+
+\vfill
+\noindent \textbf{Signatures:}\\[0.5cm]
+
+\noindent Faten Toujani: \rule{8cm}{0.4pt}\\[0.6cm]
+\noindent Abdallah Djarraya: \rule{8cm}{0.4pt}\\[0.6cm]
+\noindent Mohamed Aziz Chamekh: \rule{8cm}{0.4pt}\\[0.6cm]
+\noindent Mouhab Douzi: \rule{8cm}{0.4pt}\\
+
+\clearpage
+
+
+\tableofcontents
+\newpage
+
+% \clearpage (rather than \newpage) also places a section's pending figures before the next section starts
+\input{sections/1_introduction}
+\clearpage
+\input{sections/2_background}
+\clearpage
+\input{sections/3_methodology}
+\clearpage
+\input{sections/4_results}
+\clearpage
+\input{sections/5_conclusion}
+\clearpage
+
+%===============================================================================
+%                                  REFERENCES
+%===============================================================================
+\printbibliography
+
+\end{document}

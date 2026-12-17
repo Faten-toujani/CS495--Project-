@@ -1,0 +1,35 @@
+%===============================================================================
+%                                   CONCLUSION
+%===============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+\paragraph{Main findings.} We trained from scratch a model that finds the damage in an old photo by itself, rebuilds
+it, brings back its colour and proposes several versions, using a simulator that turns 30{,}290 clean photos into
+exact supervision. On 3{,}000 test photos all three models find 85--87\% of the damage and gain 5 to 7\,dB inside it.
+The comparison shows a clear perception-distortion trade-off: the L1 baseline is the most accurate in PSNR but blurry,
+the cGAN is the most realistic, and our diversity loss is the only way to obtain several versions, at a cost that a
+choice of noise vectors on the validation set reduces from 1.9 to 0.5\,dB. Our contributions are the simulator with
+exact damage maps (including realistic damage), one generator that detects and repairs damage, the controlled comparison
+over four rounds, the choice of noise vectors, and a CPU interface.
+
+\paragraph{What worked and what did not.} Diagnosing each round from the failures of the previous one worked best:
+round 2 removed the blur and the recoloured scratches, round 3 raised the damage found on realistic damage from an IoU
+of 0.09 to 0.51 at no cost on the original test set, and round 4 brought back the full amount of colour and clearly
+different colour versions. What did not work as hoped: detection on real photos remains partial, large holes stay
+blurry at 128 pixels, and vivid colours are further from the true ones, with a warm bias.
+
+\paragraph{Validity threats and mitigation.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Simulated test damage} may overstate real performance; mitigation: a realistic test set and real photos
+        (qualitative, since they have no original).
+  \item \emph{One training run per model}: the paired bootstrap covers the photos, not the seeds.
+  \item \emph{Noise}: evaluation uses random noise, the interface chosen vectors; both are reported.
+  \item \emph{Selected examples} in the interface; the results are the test-set averages.
+  \item \emph{Colour metrics} measure the amount and accuracy of colour, not plausibility; a user study would be needed.
+\end{itemize}
+
+\paragraph{Future directions.} Real damage in training (scans of real defects, as in~\cite{wan2020bringing}) and a
+small set of real photos with hand-drawn damage maps to measure detection on them; a second stage at 256 or 512 pixels
+for detail in large holes; colour predicted as a distribution over colour cells~\cite{zhang2016colorful} to reduce the
+warm bias; and diversity per object (semantic segmentation or user hints) rather than global colour moods.

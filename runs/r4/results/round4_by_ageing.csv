@@ -1,0 +1,6 @@
+,Do nothing,Do nothing,Do nothing,Do nothing,Ours r3,Ours r3,Ours r3,Ours r3,Ours r3,Ours r4,Ours r4,Ours r4,Ours r4,Ours r4,cGAN r3,cGAN r3,cGAN r3,cGAN r3,cGAN r3,cGAN r4,cGAN r4,cGAN r4,cGAN r4,cGAN r4
+,images,psnr,colour_ratio,ab_error,images,psnr,colour_ratio,ab_error,diversity_whole,images,psnr,colour_ratio,ab_error,diversity_whole,images,psnr,colour_ratio,ab_error,diversity_whole,images,psnr,colour_ratio,ab_error,diversity_whole
+none,905,21.108,0.952,4.234,905,25.357,1.022,4.226,0.059,905,25.423,1.065,4.532,0.061,905,27.019,0.983,3.594,0.0,905,26.89,1.017,3.813,0.001
+bw,922,17.745,0.0,14.442,922,20.638,0.654,14.128,0.103,922,19.312,1.057,19.788,0.143,922,21.512,0.601,13.449,0.001,922,20.415,0.986,16.647,0.002
+sepia,331,16.882,0.687,18.058,331,20.718,0.616,14.173,0.102,331,19.549,1.024,19.563,0.154,331,21.447,0.54,13.541,0.001,331,20.683,0.872,15.756,0.002
+faded,842,17.249,0.546,14.348,842,21.567,0.823,9.764,0.066,842,21.551,1.033,10.646,0.067,842,22.665,0.823,8.65,0.001,842,22.518,0.999,9.467,0.001

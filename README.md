@@ -1,6 +1,7 @@
 # Bring it back: reconstructing destroyed photos
 
-CS495 Deep Learning, MedTech, Fall 2026. Theme 6, Computer Vision.
+CS495 :  Deep Learning, MedTech, Fall 2026. 
+Theme 6, Computer Vision : 
 Faten Toujani, Abdallah Djarraya, Mohamed Aziz Chamekh, Mouhab Douzi.
 
 Given an old photo that is burnt, torn, scratched, stained, folded, water-damaged and faded, the model finds the
